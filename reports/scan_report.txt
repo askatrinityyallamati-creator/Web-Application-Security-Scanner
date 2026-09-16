@@ -1,0 +1,61 @@
+======================================================================
+WEB APPLICATION SECURITY SCAN REPORT
+======================================================================
+
+Target: http://192.168.56.102/
+Scan Time: 2026-09-16 02:06:20
+
+----------------------------------------------------------------------
+SCAN SUMMARY
+----------------------------------------------------------------------
+Critical  : 1
+High      : 1
+Medium    : 3
+Low       : 2
+Info      : 1
+
+Total Findings: 8
+
+----------------------------------------------------------------------
+FINDINGS
+----------------------------------------------------------------------
+
+[1] [MEDIUM] Missing Content-Security-Policy
+Component: HTTP Response Headers
+Evidence: Content-Security-Policy header was not present in the HTTP response.
+Recommendation: Implement a restrictive Content-Security-Policy.
+
+[2] [MEDIUM] Missing X-Frame-Options
+Component: HTTP Response Headers
+Evidence: X-Frame-Options header was not present in the HTTP response.
+Recommendation: Set X-Frame-Options to DENY or SAMEORIGIN.
+
+[3] [LOW] Missing X-Content-Type-Options
+Component: HTTP Response Headers
+Evidence: X-Content-Type-Options header was not present in the HTTP response.
+Recommendation: Set X-Content-Type-Options to nosniff.
+
+[4] [INFO] Missing Strict-Transport-Security
+Component: HTTP Response Headers
+Evidence: Strict-Transport-Security header was not present in the HTTP response.
+Recommendation: Enable HSTS after HTTPS is properly configured.
+
+[5] [LOW] Missing Referrer-Policy
+Component: HTTP Response Headers
+Evidence: Referrer-Policy header was not present in the HTTP response.
+Recommendation: Configure an appropriate Referrer-Policy.
+
+[6] [MEDIUM] HTTP TRACE Enabled
+Component: HTTP Methods
+Evidence: TRACE request accepted with HTTP 200.
+Recommendation: Disable the HTTP TRACE method unless it is explicitly required.
+
+[7] [CRITICAL] Potential SQL Injection
+Component: /dvwa/vulnerabilities/sqli/?id=
+Evidence: The application's response changed after a controlled SQL injection test.
+Recommendation: Use parameterized queries or prepared statements and apply server-side input validation.
+
+[8] [HIGH] Potential Reflected XSS
+Component: /dvwa/vulnerabilities/xss_r/?name=
+Evidence: The controlled test marker was reflected in the HTTP response.
+Recommendation: Apply context-aware output encoding, validate input, and deploy an appropriate CSP.
