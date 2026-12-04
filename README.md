@@ -1,10 +1,10 @@
 # Python-Based Web Application Security Scanner
 
-A lightweight **passive HTTP security scanner** built with Python and Requests. It inspects HTTP responses, identifies selected security configuration issues, and generates structured JSON reports.
+A lightweight **passive HTTP security scanner** built with Python and Requests. It analyzes HTTP responses, identifies selected security configuration issues, and generates structured JSON reports.
 
 Designed for cybersecurity learning and authorized security assessments in controlled environments.
 
-> **Scope:** This scanner checks HTTP security headers, server banner disclosure, selected cookie attributes, and possible directory listing indicators. It does not perform SQL injection, XSS, or active exploitation testing.
+> **Scope:** This tool checks HTTP security headers, server banner disclosure, selected cookie attributes, and possible directory-listing indicators. It does not perform SQL injection, XSS, or active exploitation testing.
 
 ## Features
 
@@ -19,7 +19,7 @@ Designed for cybersecurity learning and authorized security assessments in contr
 - Reviews visible cookie attributes: HttpOnly, Secure (for HTTPS), and SameSite.
 - Detects common directory-index page markers.
 - Generates structured JSON security reports.
-- Includes automated unit tests using Python's unittest framework.
+- Includes automated unit tests using Python's `unittest` framework.
 
 ## Technology Stack
 
@@ -40,7 +40,8 @@ Web-Application-Security-Scanner/
 │   ├── .gitkeep
 │   └── sample_report.json
 ├── screenshots/
-│   └── .gitkeep
+│   ├── test-results.png
+│   └── scanner-execution.png
 ├── tests/
 │   └── test_scanner.py
 ├── requirements.txt
@@ -50,12 +51,18 @@ Web-Application-Security-Scanner/
 
 ## Installation
 
-Python 3.10 or later is recommended.
+**Prerequisites:** Python 3.10 or later.
+
+Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/askatrinityyallamati-creator/Web-Application-Security-Scanner.git
 cd Web-Application-Security-Scanner
+```
 
+Create a virtual environment:
+
+```bash
 python -m venv .venv
 ```
 
@@ -124,51 +131,4 @@ The current test suite contains six tests:
 | Directory listing | Checks common directory-index markers |
 | Report structure | Checks expected JSON report fields |
 
-**Latest test result: 6/6 tests passed.**
-
-## Lab Validation
-
-The scanner was tested against a Metasploitable2 virtual machine in a controlled local lab.
-
-Observed results:
-
-- HTTP response: 200 OK
-- Server: Apache/2.2.8 (Ubuntu) DAV/2
-- Findings: 6 informational observations
-- Five missing security headers
-- One server banner disclosure observation
-- JSON report generated successfully
-
-The findings were treated as configuration observations requiring manual validation, not as confirmed exploitable vulnerabilities.
-
-## Understanding the Results
-
-Each finding contains:
-
-- Type
-- Title
-- Severity
-- Evidence
-- Recommendation
-
-Severity labels are triage indicators, not CVSS scores. Missing headers and server banner disclosure do not automatically establish exploitability.
-
-## Limitations
-
-- Passive HTTP response analysis only.
-- No SQL injection or XSS payload testing.
-- No authentication or authorization testing.
-- Directory listing detection is heuristic.
-- Multiple Set-Cookie headers may require more comprehensive parsing.
-- Findings require manual verification.
-
-## Future Improvements
-
-- More comprehensive multi-cookie parsing.
-- HTML report generation.
-- Additional passive HTTP security checks.
-- Improved test coverage and error handling.
-
-## Disclaimer
-
-This project is intended for educational purposes and authorized security testing only. Always obtain permission before assessing a system.
+**Latest
