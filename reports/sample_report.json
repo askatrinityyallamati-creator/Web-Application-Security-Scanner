@@ -1,0 +1,31 @@
+{
+  "note": "Illustrative schema example only; not evidence from a real scan.",
+  "target": "http://example.invalid",
+  "scanned_at_utc": "YYYY-MM-DDTHH:MM:SS+00:00",
+  "http": {
+    "status_code": 200,
+    "final_url": "http://example.invalid",
+    "server": "ExampleServer",
+    "content_type": "text/html",
+    "response_size_bytes": 1234
+  },
+  "checks_performed": [
+    "missing_security_headers",
+    "server_banner_disclosure",
+    "cookie_attribute_review",
+    "possible_directory_listing"
+  ],
+  "findings_count": 1,
+  "findings": [
+    {
+      "type": "missing_security_header",
+      "title": "Missing Content-Security-Policy",
+      "severity": "Informational",
+      "evidence": "The HTTP response did not include Content-Security-Policy.",
+      "recommendation": "Review and configure Content-Security-Policy."
+    }
+  ],
+  "limitations": [
+    "Illustrative data only."
+  ]
+}

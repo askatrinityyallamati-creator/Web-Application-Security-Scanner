@@ -1,0 +1,15 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local output; commit only sanitized sample reports
+reports/*
+!reports/.gitkeep
+!reports/sample_report.json
+
+# Secrets and local config
+.env
+*.log
